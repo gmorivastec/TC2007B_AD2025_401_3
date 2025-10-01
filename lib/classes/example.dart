@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import './request.dart';
 
 // more about widgets
 // 2 types:
@@ -57,12 +58,55 @@ class _StatefulExampleWidgetState extends State<StatefulExampleWidget> {
       padding: EdgeInsets.all(16.0),
       itemCount: content.length,
       itemBuilder: (context, i) {
-        return buildRow();
+        return buildRow(content[i]);
       }
     );
   }
 
-  Widget buildRow() {
-    return Placeholder();
+  Widget buildRow(String value) {
+    return ListTile(
+      title: Text(
+        value,
+        style: textStyle  
+      ),
+      onTap: () {
+
+        Fluttertoast.showToast(
+          msg: "YOU TOUCHED A TILE: $value",
+          toastLength: Toast.LENGTH_SHORT,
+          timeInSecForIosWeb: 2
+        );
+
+        // how to navigate
+        Navigator.push(
+          context, 
+          /*
+          MaterialPageRoute(
+            builder: (context) => DetailViewWidget(externalArg: value)
+          ) */
+          MaterialPageRoute(
+            builder: (context) => RequestDetailWidget()
+          ) 
+        );
+      }
+
+    );
+  }
+}
+
+
+class DetailViewWidget extends StatelessWidget {
+  const DetailViewWidget({super.key, required this.externalArg});
+
+  final String externalArg;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("DETAIL VIEW")),
+      body: Center(
+        child: Text("SOME INFO TO DISPLAY: $externalArg")
+      )
+    );
   }
 }
